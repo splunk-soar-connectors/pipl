@@ -55,7 +55,12 @@ class PiplConnector(BaseConnector):
         if response.status_code == 200:
             return RetVal(phantom.APP_SUCCESS, {})
 
-        return RetVal(action_result.set_status(phantom.APP_ERROR, "Empty response and no information in the header"), None)
+        return RetVal(
+            action_result.set_status(
+                phantom.APP_ERROR, "Empty response and no information in the header"
+            ),
+            None,
+        )
 
     def _process_html_response(self, response, action_result):
         status_code = response.status_code
@@ -79,7 +84,12 @@ class PiplConnector(BaseConnector):
         try:
             resp_json = r.json()
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"
+                ),
+                None,
+            )
 
         if r.status_code == 200:
             return RetVal(phantom.APP_SUCCESS, self._sanatize_data(resp_json))
@@ -87,7 +97,9 @@ class PiplConnector(BaseConnector):
         if "error" in resp_json:
             message = "Error from server: {}".format(resp_json["error"])
         else:
-            message = "Error from server. Status Code: {} Message: {}".format(r.status_code, r.text.replace("{", "{{").replace("}", "}}"))
+            message = "Error from server. Status Code: {} Message: {}".format(
+                r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+            )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -123,7 +135,11 @@ class PiplConnector(BaseConnector):
         except requests.exceptions.RequestException:
             return RetVal(action_result.set_status(phantom.APP_ERROR, "Error connecting to Pipl"))
         except Exception:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, "Unexpected error while connecting to Pipl"))
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, "Unexpected error while connecting to Pipl"
+                )
+            )
 
         return self._process_response(r, action_result)
 
@@ -177,9 +193,17 @@ class PiplConnector(BaseConnector):
         url = param.get("url")
         age = param.get("age")
 
-        if not ((first_name and last_name) or (house_no and street and city and state) or email or phone or url or username):
+        if not (
+            (first_name and last_name)
+            or (house_no and street and city and state)
+            or email
+            or phone
+            or url
+            or username
+        ):
             return action_result.set_status(
-                phantom.APP_ERROR, "Not enough information provided to run a search. See documentation for requirements."
+                phantom.APP_ERROR,
+                "Not enough information provided to run a search. See documentation for requirements.",
             )
 
         params = {}
