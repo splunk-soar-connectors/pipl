@@ -147,9 +147,8 @@ class PiplConnector(BaseConnector):
         if isinstance(cur_obj, dict):
             new_dict = {}
             for k, v in cur_obj.items():
-                if isinstance(k, str) and k.startswith("@"):
-                    k = k[1:]
-                new_dict[k] = self._sanatize_data(v)
+                field_name = k[1:] if isinstance(k, str) and k.startswith("@") else k
+                new_dict[field_name] = self._sanatize_data(v)
             return new_dict
 
         if isinstance(cur_obj, list):
