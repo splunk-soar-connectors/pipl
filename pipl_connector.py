@@ -24,7 +24,7 @@ from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
 # Usage of the consts file is recommended
-from pipl_consts import *
+import pipl_consts as consts
 
 
 class RetVal(tuple):
@@ -131,7 +131,7 @@ class PiplConnector(BaseConnector):
             params = {"key": self._api_key}
 
         try:
-            r = requests.get(PIPL_BASE_URL, params=params, timeout=DEFAULT_TIMEOUT)
+            r = requests.get(consts.PIPL_BASE_URL, params=params, timeout=consts.DEFAULT_TIMEOUT)
         except requests.exceptions.RequestException:
             return RetVal(action_result.set_status(phantom.APP_ERROR, "Error connecting to Pipl"))
         except Exception:
@@ -160,10 +160,12 @@ class PiplConnector(BaseConnector):
         return cur_obj
 
     def _handle_test_connectivity(self, param):
-        self.save_progress(f"Querying example person, {PIPL_EXAMPLE_EMAIL}, to check API key")
+        self.save_progress(
+            f"Querying example person, {consts.PIPL_EXAMPLE_EMAIL}, to check API key"
+        )
         action_result = self.add_action_result(ActionResult(dict(param)))
 
-        params = {"email": PIPL_EXAMPLE_EMAIL}
+        params = {"email": consts.PIPL_EXAMPLE_EMAIL}
 
         ret_val, response = self._make_rest_call(action_result, params=params)
 
