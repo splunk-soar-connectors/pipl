@@ -1,7 +1,7 @@
 # Pipl
 
 Publisher: Splunk Community <br>
-Connector Version: 3.0.2 <br>
+Connector Version: 3.1.0 <br>
 Product Vendor: Pipl <br>
 Product Name: Pipl <br>
 Minimum Product Version: 7.0.0
