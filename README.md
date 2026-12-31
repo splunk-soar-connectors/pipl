@@ -4,7 +4,7 @@ Publisher: Splunk Community <br>
 Connector Version: 3.0.2 <br>
 Product Vendor: Pipl <br>
 Product Name: Pipl <br>
-Minimum Product Version: 5.1.0
+Minimum Product Version: 7.0.0
 
 This app integrates with Pipl to perform an investigative action
 
