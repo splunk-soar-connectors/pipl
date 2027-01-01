@@ -1,4 +1,4 @@
-# File: pipl_view.py
+# This source file is pipl_view.py.
 #
 # Copyright (c) 2018-2026 Splunk Inc.
 #
